@@ -1,0 +1,71 @@
+==================
+Hash comment
+==================
+
+# This is a comment
+forge "test" {}
+
+---
+
+(source_file
+  (comment)
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))))
+
+==================
+Double-slash comment
+==================
+
+// This is also a comment
+forge "test" {}
+
+---
+
+(source_file
+  (comment)
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))))
+
+==================
+Inline comment after code
+==================
+
+forge "test" {
+  platform = "macos" # target platform
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (string_content_double))))
+    (comment)))
+
+==================
+Multiple comment styles
+==================
+
+# Hash comment
+// Slash comment
+forge "test" {}
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))))

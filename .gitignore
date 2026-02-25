@@ -1,0 +1,12 @@
+node_modules/
+build/
+prebuilds/
+target/
+.zig-cache/
+zig-out/
+*.wasm
+*.o
+*.a
+*.so
+*.dylib
+*.dll

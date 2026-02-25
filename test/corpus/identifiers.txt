@@ -1,0 +1,75 @@
+==================
+Bare package names
+==================
+
+packages "brew" {
+  neovim
+  tmux
+  ripgrep
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (identifier_entry
+        (identifier))
+      (identifier_entry
+        (identifier))
+      (identifier_entry
+        (identifier)))))
+
+==================
+Version pin sub-block
+==================
+
+packages "brew" {
+  neovim
+  fd {
+    version = "10.2.0"
+  }
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (identifier_entry
+        (identifier))
+      (nested_block
+        type: (identifier)
+        (body
+          (assignment
+            key: (identifier)
+            value: (double_quoted_string
+              (string_content_double))))))))
+
+==================
+Identifiers with hyphens
+==================
+
+packages "brew" {
+  my-package
+  another_pkg
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (identifier_entry
+        (identifier))
+      (identifier_entry
+        (identifier)))))

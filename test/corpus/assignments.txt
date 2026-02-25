@@ -1,0 +1,127 @@
+==================
+String value assignment
+==================
+
+forge "test" {
+  platform = "macos"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (string_content_double))))))
+
+==================
+Boolean value assignment
+==================
+
+provider "brew" {
+  auto_update = true
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (boolean)))))
+
+==================
+Integer value assignment
+==================
+
+forge "test" {
+  priority = 42
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (integer_literal)))))
+
+==================
+List value assignment
+==================
+
+forge "test" {
+  items = ["one", "two", "three"]
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (double_quoted_string
+            (string_content_double))
+          (double_quoted_string
+            (string_content_double))
+          (double_quoted_string
+            (string_content_double)))))))
+
+==================
+String key assignment
+==================
+
+dotfiles {
+  ".config/nvim" = "nvim"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    (body
+      (assignment
+        key: (double_quoted_string
+          (string_content_double))
+        value: (double_quoted_string
+          (string_content_double))))))
+
+==================
+When keyword as assignment key
+==================
+
+setup "test" {
+  when = "once"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (when_keyword)
+        value: (double_quoted_string
+          (string_content_double))))))

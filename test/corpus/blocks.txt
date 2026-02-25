@@ -1,0 +1,135 @@
+==================
+Minimal block with one label
+==================
+
+forge "my-project" {
+  platform = "macos"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (string_content_double))))))
+
+==================
+Empty block
+==================
+
+provider "fs" {}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))))
+
+==================
+Block with no labels
+==================
+
+dotfiles {
+  ".zshrc" = "zsh/.zshrc"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    (body
+      (assignment
+        key: (double_quoted_string
+          (string_content_double))
+        value: (double_quoted_string
+          (string_content_double))))))
+
+==================
+Block with two labels
+==================
+
+resource "script" "rustup" {
+  url = "https://sh.rustup.rs"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (string_content_double))))))
+
+==================
+Multiple blocks
+==================
+
+forge "test" {
+  platform = "macos"
+}
+
+provider "brew" {
+  auto_update = true
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (string_content_double)))))
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (boolean)))))
+
+==================
+Block with multiple statements
+==================
+
+packages "brew" {
+  neovim
+  tmux
+  ripgrep
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (identifier_entry
+        (identifier))
+      (identifier_entry
+        (identifier))
+      (identifier_entry
+        (identifier)))))

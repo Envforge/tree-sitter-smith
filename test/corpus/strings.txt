@@ -1,0 +1,118 @@
+==================
+Double-quoted string
+==================
+
+forge "hello world" {}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))))
+
+==================
+Single-quoted string in list
+==================
+
+forge "test" {
+  lines = ['hello world']
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (single_quoted_string
+            (string_content_single)))))))
+
+==================
+String with escape sequences
+==================
+
+forge "test" {
+  value = "hello\nworld\t!"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (string_content_double)
+          (escape_sequence)
+          (string_content_double)
+          (escape_sequence)
+          (string_content_double))))))
+
+==================
+String with interpolation
+==================
+
+forge "test" {
+  value = "${var.name}/path"
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (double_quoted_string
+          (interpolation
+            (interpolation_content))
+          (string_content_double))))))
+
+==================
+Single-quoted string with hash
+==================
+
+forge "test" {
+  lines = ['# this is not a comment']
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (single_quoted_string
+            (string_content_single)))))))
+
+==================
+Empty strings
+==================
+
+forge "" {}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string)))

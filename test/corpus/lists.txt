@@ -1,0 +1,118 @@
+==================
+Empty list
+==================
+
+forge "test" {
+  items = []
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list)))))
+
+==================
+Single element list
+==================
+
+forge "test" {
+  items = ["one"]
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (double_quoted_string
+            (string_content_double)))))))
+
+==================
+Multi-element list
+==================
+
+forge "test" {
+  items = ["one", "two", "three"]
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (double_quoted_string
+            (string_content_double))
+          (double_quoted_string
+            (string_content_double))
+          (double_quoted_string
+            (string_content_double)))))))
+
+==================
+List with trailing comma
+==================
+
+forge "test" {
+  items = ["one", "two",]
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (double_quoted_string
+            (string_content_double))
+          (double_quoted_string
+            (string_content_double)))))))
+
+==================
+Multi-line list
+==================
+
+forge "test" {
+  dirs = [
+    "~/projects/personal",
+    "~/projects/work",
+  ]
+}
+
+---
+
+(source_file
+  (block
+    type: (identifier)
+    label: (double_quoted_string
+      (string_content_double))
+    (body
+      (assignment
+        key: (identifier)
+        value: (list
+          (double_quoted_string
+            (string_content_double))
+          (double_quoted_string
+            (string_content_double)))))))

@@ -1,0 +1,76 @@
+==================
+Simple when block
+==================
+
+when platform == "macos" {
+  packages "brew" {
+    coreutils
+  }
+}
+
+---
+
+(source_file
+  (when_block
+    (condition
+      variable: (identifier)
+      value: (double_quoted_string
+        (string_content_double)))
+    (block
+      type: (identifier)
+      label: (double_quoted_string
+        (string_content_double))
+      (body
+        (identifier_entry
+          (identifier))))))
+
+==================
+When block with multiple inner blocks
+==================
+
+when platform == "macos" {
+  packages "brew" {
+    coreutils
+  }
+  casks "brew" {
+    raycast
+  }
+}
+
+---
+
+(source_file
+  (when_block
+    (condition
+      variable: (identifier)
+      value: (double_quoted_string
+        (string_content_double)))
+    (block
+      type: (identifier)
+      label: (double_quoted_string
+        (string_content_double))
+      (body
+        (identifier_entry
+          (identifier))))
+    (block
+      type: (identifier)
+      label: (double_quoted_string
+        (string_content_double))
+      (body
+        (identifier_entry
+          (identifier))))))
+
+==================
+Empty when block
+==================
+
+when platform == "linux" {}
+
+---
+
+(source_file
+  (when_block
+    (condition
+      variable: (identifier)
+      value: (double_quoted_string
+        (string_content_double)))))
